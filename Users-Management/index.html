@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Users Management</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Users Management</h1>
+        <p>Manage and explore your users in one place.</p>
+    </header>
+
+    <!-- Actions -->
+    <section class="actions">
+        <button class="btn" id="loadUsers">
+            Load Users
+        </button>
+        <button class="btn" id="show-AddUsers">
+            Add User
+        </button>
+    </section>
+    <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="search" placeholder="Search by name">
+    </div>
+    <div id="message"></div>
+    <!-- Users Section -->
+    <main>
+        <div id="users-container"></div>
+    </main>
+
+    <!-- Add User Section -->
+    <section id="add-users-section">
+        <div class="add-users-container">
+            <div class="add-users-header">
+                <h2>Add New User</h2>
+                <div class="close-btn" id="closeAddUserPage">&times;</div>
+            </div>
+            <form id="Add-user-form">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="text" id="city" placeholder="City" required>
+                <button type="submit" class="btn" id="add-user">Add User</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Update User Section -->
+    <section id="update-users-section">
+        <div class="update-users-container">
+            <div class="update-users-header">
+                <h2>Update User</h2>
+                <div class="close-btn" id="closeUpdateUserPage">&times;</div>
+            </div>
+            <form id="update-user-form">
+                <input type="text" id="edit-name" placeholder="Name" required>
+                <input type="email" id="edit-email" placeholder="Email" required>
+                <input type="text" id="edit-city" placeholder="City" required>
+                <button type="submit" class="btn" id="update-user">Update User</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

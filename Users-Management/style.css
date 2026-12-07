@@ -1,0 +1,352 @@
+
+/* ==============================
+   GLOBAL
+============================== */
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --background: #f8fafc;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding: 65px 7%;
+
+    position: relative;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    text-align: center;
+}
+
+.header h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #0f172a;
+}
+
+.header h1::after {
+    content: '';
+    display: block;
+    width: 55px;
+    height: 4px;
+    border-radius: 10px;
+    background: var(--primary);
+    margin: 16px auto;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ==============================
+   ACTIONS
+============================== */
+
+.actions {
+    text-align:center;
+}
+.btn {
+    margin: 20px auto;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.22);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.search-container {
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.search-container i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6861f5;
+    font-size: 18px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-container input:focus {
+    border-color: #6861f5;
+    box-shadow: 0 0 0 3px rgba(104, 97, 245, 0.1);
+}
+
+#message {
+    width: 300px;
+    min-height: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 5px ;
+    color: var(--success);
+    padding: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 9px 4px rgb(15 23 42 / 8%);
+    display: none;
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+
+    /* blur */
+    background: rgb(210 210 210 / 20%);;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+}
+
+
+/* ==============================
+   USERS GRID
+============================== */
+
+#users-container {
+    max-width: 1200px;
+    margin: 40px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+
+/* ==============================
+   USER CARD
+============================== */
+
+.user-card {
+    position: relative;
+    background: var(--white);
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+
+    transition: all 0.35s ease;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+.user-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #a78bfa);
+}
+
+.user-card:hover {
+    transform: translateY(-7px);
+    border-color: #c7d2fe;
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.10);
+}
+
+
+/* ==============================
+   AVATAR
+============================== */
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    margin-bottom: 22px;
+
+    background: linear-gradient(135deg, #6366f1, #a78bfa);
+    color: white;
+
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   USER INFORMATION
+============================== */
+
+.user-card h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 17px;
+    color: #1e293b;
+}
+
+.user-card p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 13px;
+    color: var(--muted);
+
+    margin-top: 13px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+.user-email, .user-city {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.user-email i, .user-city i {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+
+/* ================================
+   ADD USERS SECTION Styling
+============================== */
+#add-users-section, #update-users-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    display: none;
+    
+
+    /* blur */
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+}
+.add-users-container, .update-users-container {
+    width: 600px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white);
+}
+.add-users-container .add-users-header, .update-users-container .update-users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.close-btn {
+    font-size: 25px;
+    color: var(--muted);
+    cursor: pointer;
+}
+.add-users-container h2,.update-users-container h2  {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.add-users-container form, .update-users-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.add-users-container form input, .update-users-container form input {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 40px 18px;
+    }
+
+    #users-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 30px;
+    }
+
+    .user-card {
+        padding: 24px 20px;
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+}
